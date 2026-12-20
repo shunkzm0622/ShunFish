@@ -34,3 +34,10 @@ Premium Aquatic / Liquid Glass: Deep Ocean #09232F, Aqua #7CE0D2, Pearl #F5F5EE,
 - Smart Video, video trưởng thành, AI Fish Doctor, AI Chat, liên kết chi phí Shun Home.
 - Sao lưu đầy đủ và phục hồi, offline sync, iOS native IPA, Widget, chia sẻ Fish Passport nâng cao.
 - Tự động phát hành bản build iOS sau khi dự án Xcode và signing được chuẩn bị.
+
+## Web v0.2.0 and iOS preview
+The UI now follows the twelve approved mobile mockups, with photo-first cards, fixed five-tab navigation and glass controls. Demo is explicitly separate; edits are not persisted in demo mode.
+
+New: live Ghost Overlay camera (permission required), manual crop and brush background erasure, dual image save, growth comparison and chart, calibrated measurement calculator, pixel-based color breakdown, video export where supported, structured water readings, AI analysis screens (Workers AI binding required). AI suggestions are not validated identification or veterinary diagnoses. Cloudflare backup remains record-only; Shun Home write integration, automatic subject segmentation, offline sync, Widget and advanced fingerprint matching remain planned.
+
+The iOS folder builds a SwiftUI host for the same web UI using WKWebView. Github Actions generates an unsigned IPA for signing/sideloading. Configure repository variable SHUN_FISH_URL or input the HTTPS server on first launch. Native widget and offline database are not implemented. No paid Apple Developer membership is required for the unsigned build, but the device requires valid signing for installation.
