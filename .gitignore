@@ -1,0 +1,13 @@
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+wrangler.toml
+wrangler.json
+wrangler.jsonc
+node_modules/
+.wrangler/
+*.ipa
+*.p12
+*.mobileprovision
+.DS_Store
