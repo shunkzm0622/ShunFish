@@ -1,8 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../web/worker.mjs';
-const env={APP_HOSTNAME:'fish.example.test'};
-test('Reject requests without Access credentials',async()=>assert.equal((await worker.fetch(new Request('https://fish.example.test/'),env)).status,401));
+const BASE='https://fish.example.test',env={APP_HOSTNAME:'fish.example.test',PRIVATE_LINK_KEY:'a'.repeat(64)};
+const req=(path,options)=>new Request(BASE+path,options);
+test('Public page opens without login',async()=>assert.equal((await worker.fetch(req('/'),env)).status,200));
+test('Private data, media and AI deny unauthenticated access',async()=>{for(const path of ['/api/records','/api/media/00000000-0000-0000-0000-000000000000'])assert.equal((await worker.fetch(req(path),env)).status,401);assert.equal((await worker.fetch(req('/api/ai',{method:'POST',headers:{Origin:BASE},body:'{}'}),env)).status,401)});
 test('Reject unexpected hostname',async()=>assert.equal((await worker.fetch(new Request('https://bad.example.test/'),env)).status,403));
-test('Reject foreign origin on mutation',async()=>assert.equal((await worker.fetch(new Request('https://fish.example.test/api/records',{method:'POST',headers:{Origin:'https://bad.example.test'}}),env)).status,403));
-test('Fail closed if hostname configuration is missing',async()=>assert.equal((await worker.fetch(new Request('https://fish.example.test/'),{})).status,403));
+test('Reject foreign origin on mutation',async()=>assert.equal((await worker.fetch(req('/api/records',{method:'POST',headers:{Origin:'https://bad.example.test'}}),env)).status,403));
+test('Fail closed if hostname configuration is missing',async()=>assert.equal((await worker.fetch(req('/'),{})).status,403));
+test('Private launch link exchanges for secure cookie',async()=>{const r=await worker.fetch(req('/api/session',{method:'POST',headers:{Origin:BASE},body:env.PRIVATE_LINK_KEY}),env);assert.equal(r.status,200);const cookie=r.headers.get('Set-Cookie');assert.match(cookie,/Secure; HttpOnly; SameSite=Strict/);const v=await worker.fetch(req('/api/session',{headers:{Cookie:cookie.split(';')[0]}}),env);assert.deepEqual(await v.json(),{connected:true});const bad=await worker.fetch(req('/api/session',{method:'POST',headers:{Origin:BASE},body:'b'.repeat(64)}),env);assert.equal(bad.status,403)});
+test('Missing secret and fake cookie never grant access',async()=>{const fake=req('/api/records',{headers:{Cookie:'__Host-shunfish='+'a'.repeat(64)}});assert.equal((await worker.fetch(fake,env)).status,401);assert.equal((await worker.fetch(fake,{APP_HOSTNAME:env.APP_HOSTNAME})).status,401)});
