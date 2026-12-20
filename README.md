@@ -1,0 +1,36 @@
+# Shun Fish
+
+Goldfish management & growth tracking — dành cho người nuôi cá vàng Oranda Short Tail.
+
+## Thiết kế giao diện
+
+Premium Aquatic / Liquid Glass: Deep Ocean #09232F, Aqua #7CE0D2, Pearl #F5F5EE, Oranda #F5A15F. 5 tab: Trang chủ, Cá thể, Chụp ảnh, Hồ cá, Thêm. Những mockup sau là tiêu chuẩn thiết kế, không phải ảnh chụp bản đã triển khai.
+
+![Trang chủ, Fish Passport, Ghost Overlay, Growth Studio](docs/mockups/01-core.webp)
+![Quản lý hồ, AI Fish Doctor, Smart Camera, Digital Show](docs/mockups/02-care.webp)
+![Light Mode, Monthly Recap, Fish Memorial, Widget](docs/mockups/03-light.webp)
+
+## Web v0.1.0
+
+- Hồ sơ cá thể, Fish Passport, ảnh gốc và ảnh đã xử lý do người dùng cung cấp, nhật ký, số đo thủ công.
+- Hồ cá, cho ăn, thay nước, ghi nhận chất lượng nước trong nhật ký, Monthly Recap, Fish Memorial, chi phí.
+- Light/Dark Mode, đồng bộ dữ liệu từ D1, R2 lưu media, xuất JSON.
+- Cloudflare Access email OTP; sao lưu D1 mỗi ngày (media lưu riêng trong R2).
+
+## Kiến trúc và triển khai
+
+- Cloudflare Worker: `web/worker.mjs`, giao diện `web/index.html`.
+- D1: `web/schema.sql`, binding `DB`. R2: binding `MEDIA`.
+- Cấu hình riêng trong môi trường Worker: `ACCESS_ISSUER` (HTTPS team domain), `ACCESS_AUDIENCE` (Access application AUD), `APP_HOSTNAME` (hostname ứng dụng). Không lưu thông tin tài khoản, email, dữ liệu người dùng hoặc token trên GitHub.
+- Bắt buộc bật Cloudflare Access bảo vệ hostname; tắt preview URLs. Worker kiểm tra chữ ký JWT và audience, origin của yêu cầu thay đổi dữ liệu.
+- Tạo lại module HTML: `node scripts/build.mjs`.
+- Chạy kiểm tra cú pháp và bảo mật cơ bản: `node --test tests/worker.test.mjs`.
+- Cron: `0 18 * * *` (01:00 giờ Việt Nam).
+- Không tự động triển khai từ repo; production hiện hành không bị thay đổi khi lưu mã nguồn này.
+
+## Roadmap
+
+- AI nhận diện cá / Fish Fingerprint, crop và xóa nền, Ghost Overlay trực tiếp, Smart Measure, Color Evolution, Oranda Form Analysis.
+- Smart Video, video trưởng thành, AI Fish Doctor, AI Chat, liên kết chi phí Shun Home.
+- Sao lưu đầy đủ và phục hồi, offline sync, iOS native IPA, Widget, chia sẻ Fish Passport nâng cao.
+- Tự động phát hành bản build iOS sau khi dự án Xcode và signing được chuẩn bị.
