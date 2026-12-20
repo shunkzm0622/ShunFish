@@ -17,3 +17,8 @@ jobs:
       - run: git diff --exit-code
       - run: node --check web/worker.mjs
       - run: node --test tests/worker.test.mjs
+      - name: Install browser for responsive checks
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - run: node tests/responsive.mjs

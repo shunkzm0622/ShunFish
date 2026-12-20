@@ -9,7 +9,7 @@ const pageHeaders={'Content-Type':'text/html; charset=utf-8','Cache-Control':'no
 const idPattern=/^[0-9a-f-]{36}$/i, kinds=new Set(['fish','tank','log','photo','expense']);
 export default {async fetch(req,env){const url=new URL(req.url);if(!env.APP_HOSTNAME||url.hostname!==env.APP_HOSTNAME)return j({error:'Invalid host'},403);if(!['GET','HEAD'].includes(req.method)&&req.headers.get('Origin')!==url.origin)return j({error:'Invalid origin'},403);try{const p=url.pathname,m=req.method;if(m==='GET'&&p==='/assets/demo-fish.webp')return new Response(Uint8Array.from(atob(DEMO),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/webp','Cache-Control':'private,max-age=86400'}});
 if(m==='GET'&&p==='/manifest.webmanifest')return j({name:'Shun Fish',short_name:'Shun Fish',start_url:'/',display:'standalone',theme_color:'#09232f',background_color:'#09232f'});
-if(m==='GET'&&p==='/api/version')return j({version:'0.2.1'});
+if(m==='GET'&&p==='/api/version')return j({version:'0.3.0'});
 if(m==='GET'&&p==='/')return new Response(new Blob([Uint8Array.from(atob(PAGE),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip")),{headers:pageHeaders});
 if(m==='GET'&&p==='/api/session')return j({connected:await authorized(req,env)});
 if(m==='POST'&&p==='/api/session'){if(!/^[a-f0-9]{64}$/.test(env.PRIVATE_LINK_KEY||''))return j({error:'Unavailable'},503);const body=await req.text();if(body.length!==64||!equal(body,env.PRIVATE_LINK_KEY))return j({error:'Invalid private link'},403);const token=await hash('shunfish-session-v1:'+env.PRIVATE_LINK_KEY);return Response.json({connected:true},{headers:{'Set-Cookie':cookieName+'='+token+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=31536000','Cache-Control':'no-store','Referrer-Policy':'no-referrer'}})}
