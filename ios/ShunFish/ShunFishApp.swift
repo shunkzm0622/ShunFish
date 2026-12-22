@@ -103,6 +103,19 @@ struct FishWebView: UIViewRepresentable {
     class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
         let parent: FishWebView
         init(parent: FishWebView) { self.parent = parent }
+        // Keep the fish form in place when a user opens an Aquadiction reference.
+        func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                     for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+            guard action.targetFrame == nil, action.navigationType == .linkActivated,
+                  action.sourceFrame.isMainFrame, webView.url?.host == parent.url.host,
+                  let link = action.request.url, link.scheme == "https",
+                  link.host == "aquadiction.world", link.port == nil,
+                  link.user == nil, link.password == nil,
+                  link.query == nil, link.fragment == nil,
+                  link.path == "/endlers" || link.path.hasPrefix("/species-spotlight/") else { return nil }
+            UIApplication.shared.open(link)
+            return nil
+        }
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
             if (error as NSError).code != NSURLErrorCancelled { DispatchQueue.main.async { self.parent.failure = true } }
         }

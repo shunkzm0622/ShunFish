@@ -48,3 +48,9 @@ The public root serves the app in read-only demo mode without a login screen. Pr
 
 ## Web v0.3.0 — Impeccable refinement
 Focused detail screens hide the root navigation, back restores the previous scroll position, consistent hit targets and focus states, image loading/error states, search, photo pair save with retry/undo, calibration point measurement, longitudinal color comparison, monthly recap, digital show, memorial, tank photo and custom water thresholds. All existing D1/R2 records, scheduled backup and private launch cookie remain compatible. Demo images use clearly labelled illustrative variants of the original synthetic image, not real fish histories. Camera editing retains the draft in memory until saved or discarded; browser reload/offline draft persistence is not guaranteed. Automatic background segmentation and native widget are not part of this implementation. Device camera and media export depend on WebKit capabilities.
+
+## Web 0.4.0 and iOS build 3 — Endler library
+
+Open **Cá thể → Thư viện Endler** or **Thêm → Thư viện Endler**. The public route `/?view=endlers` also works in read-only demo mode. In a connected workspace, use + to start a new fish with its breed filled in or choose a line from the existing fish form. The free-text breed field remains available. Fish Passport links to the corresponding Aquadiction profile. Growth Studio hides Oranda-specific analysis for Endlers.
+
+The seven outbound links in `web/endlers.js` are maintained manually. Illustrative icons are original. No scraping, imported photos, external requests while searching, or user data in links. iOS build 3 opens these references in the system browser. The integration reuses the existing breed field and needs no database migration. Run `node scripts/build.mjs`, `node --test tests/worker.test.mjs` and `node tests/responsive.mjs` (Playwright with Chromium). The browser tests use mocked records and intercept external navigation.

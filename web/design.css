@@ -44,3 +44,24 @@ body.focused #toast{bottom:calc(20px + env(safe-area-inset-bottom))}
 @media(min-width:700px){.editor-pair{grid-template-columns:1fr 1fr}.editor-pair canvas{max-height:280px}.fish-feature .photo{height:255px}}
 @media(prefers-reduced-motion:reduce){.photo-wrap.loading{animation:none}}
 nav button.cam .nav-icon{padding:0}nav .nav-icon{display:grid;place-items:center}.page-top button{flex-shrink:0}.waterbar .small span{white-space:nowrap}.fish-mini .photo-wrap{background:transparent}.fish-feature .photo-wrap{background:transparent}.tank-hero .photo-wrap{background:transparent}.photo-wrap>.hero-fish{width:100%}.demo-tag{text-transform:none;font-size:13px;letter-spacing:0}.capture-frame .ghostphoto{z-index:1}.capture-frame .crosshair,.capture-frame .cam-hint{z-index:2}input[type=checkbox]{accent-color:var(--accent)}.notice[hidden]{display:none}
+
+/* Endler reference and breed selection */
+.aqua-link{display:inline-flex;gap:5px;align-items:center;min-height:44px;color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}
+.aqua-link:hover{text-decoration:underline}
+.aqua-link:focus-visible,.endler-picker summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.aqua-link span{font-size:17px}
+.aqua-passport{display:flex;justify-content:center;border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center;margin:10px 0}
+.endler-intro,.endler-row,.endler-mine{display:flex;align-items:center;gap:10px}
+.endler-intro{justify-content:space-between;flex-wrap:wrap;color:var(--muted);margin:0 0 6px}
+#endler-results{margin:12px 0;background:var(--surface);border-radius:var(--radius);border:1px solid var(--line);padding:0 14px}
+.endler-item+.endler-item{border-top:1px solid var(--line)}
+.endler-row{padding:12px 0 4px}
+.endler-row>div{flex:1;min-width:0}
+.endler-row h2{font:650 17px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:3px 0 0}
+.endler-icon{width:clamp(48px,16vw,74px);height:auto;flex:none;background:#0b313b;border-radius:14px;padding:4px;margin-bottom:8px}
+.endler-add{border-radius:50%;width:44px;height:44px;padding:0;flex:none;color:var(--accent);margin-bottom:8px}
+.endler-add svg,.endler-mine svg{width:20px;height:20px;flex:none}
+.endler-mine{flex-wrap:wrap;gap:6px;padding:0 0 12px}
+.endler-mine button{max-width:100%;overflow-wrap:anywhere;font-size:14px}
+.endler-picker summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--accent);font-weight:600}
+@media(max-width:355px){#endler-results{padding:0 9px}.endler-row{gap:8px}.endler-intro{font-size:14px}}
